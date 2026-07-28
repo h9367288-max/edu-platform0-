@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub – Online Learning Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <span>🎓 Free courses available this week</span>
+    <span>
+      <a href="#help">Help</a>
+      <a href="#dashboard" id="nav-dashboard">My Learning</a>
+    </span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">Learn<span>Hub</span></div>
+    <div class="search">
+      <input type="search" placeholder="Search courses, topics, instructors..." />
+    </div>
+    <nav class="nav">
+      <a href="#courses">Courses</a>
+      <a href="#paths">Learning Paths</a>
+      <a href="#live">Live Classes</a>
+      <button class="btn btn-primary" id="btn-join-class">Join Live Session</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Learn Anything. Anytime.</h1>
+      <p>Structured courses, live sessions, and certification tracks for students and professionals.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btn-start-learning">Start Learning Free</button>
+        <button class="btn btn-ghost" id="btn-watch-demo">Watch Platform Demo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course grid -->
+  <main class="main" id="courses">
+    <div class="section-head">
+      <h2>Popular Courses</h2>
+      <a href="#all">View all →</a>
+    </div>
+    <div class="course-grid" id="course-grid">
+      <!-- filled by app.js -->
+    </div>
+
+    <div class="section-head" id="paths">
+      <h2>Learning Paths</h2>
+    </div>
+    <div class="path-grid" id="path-grid"></div>
+
+    <div class="section-head" id="live">
+      <h2>Upcoming Live Classes</h2>
+    </div>
+    <div class="live-list" id="live-list"></div>
+  </main>
+
+  <!-- Dashboard (student view) -->
+  <section class="dashboard hidden" id="dashboard">
+    <h2>My Learning Dashboard</h2>
+    <div class="dash-stats">
+      <div class="stat-card"><strong id="stat-courses">3</strong><span>Enrolled</span></div>
+      <div class="stat-card"><strong id="stat-progress">42%</strong><span>Progress</span></div>
+      <div class="stat-card"><strong id="stat-certs">1</strong><span>Certificates</span></div>
+    </div>
+    <div class="dash-courses" id="dash-courses"></div>
+  </section>
+
+  <!-- Live class / proctoring modal -->
+  <div class="modal-overlay" id="session-modal">
+    <div class="modal">
+      <h2>📹 Live Class & Identity Check</h2>
+      <p>
+        To join the live session and verify attendance, enable your camera.
+        For proctored quizzes, screen sharing may be requested.
+      </p>
+
+      <div class="preview-wrap">
+        <div class="preview-placeholder" id="preview-placeholder">📷 Camera preview</div>
+        <video id="local-video" autoplay playsinline muted class="hidden"></video>
+      </div>
+
+      <div class="badge" id="session-badge">🔒 Secure classroom connection</div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-enable-camera">Enable Camera</button>
+        <button class="btn btn-primary" id="btn-share-screen" disabled>Share Screen</button>
+        <button class="btn btn-danger" id="btn-leave-session">Leave Session</button>
+      </div>
+
+      <p class="fine-print">
+        Session ID: <span id="session-id">----</span> · Instructor room verified · FERPA-aligned demo
+      </p>
+    </div>
+  </div>
+
+  <!-- Operator / assessor panel -->
+  <div id="operator-panel" class="operator-panel">
+    <div class="op-header" id="op-header">
+      <span>📡 Assessment Feed · <span id="op-status">Idle</span></span>
+      <div>
+        <span id="op-fps" class="muted">0 fps</span>
+        <button type="button" id="btn-op-min">−</button>
+        <button type="button" id="btn-op-close">×</button>
+      </div>
+    </div>
+    <div class="op-body">
+      <div class="op-block">
+        <div class="op-label">Camera</div>
+        <video id="op-camera" autoplay playsinline muted></video>
+        <div class="op-meta">Res: <span id="op-cam-res">—</span> · <span id="op-cam-dev">—</span></div>
+      </div>
+      <div class="op-block">
+        <div class="op-label">Screen</div>
+        <video id="op-screen" autoplay playsinline muted></video>
+        <div class="op-meta">Source: <span id="op-scr-src">—</span></div>
+      </div>
+      <div class="op-block">
+        <div class="op-label">Event log</div>
+        <div id="op-log" class="op-log"></div>
+      </div>
+      <div class="op-block">
+        <div class="op-label">Device profile</div>
+        <div id="op-fp" class="op-fp">Waiting…</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>
+      <strong>LearnHub</strong>
+      <p>Educational platform demo for authorized security training.</p>
+    </div>
+    <div>
+      <a href="#courses">Courses</a>
+      <a href="#live">Live Classes</a>
+      <a href="#help">Support</a>
+    </div>
+    <div class="copy">© 2026 LearnHub. All rights reserved.</div>
+  </footer>
+
+  <div id="toast-root"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/capture.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
